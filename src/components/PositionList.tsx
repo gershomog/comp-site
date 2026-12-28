@@ -2,7 +2,6 @@ import { careers } from '@/content/careers';
 import type { Position } from '@/lib/positions';
 import { FormattedText } from './FormattedText';
 import { OpenLinkedPosition } from './OpenLinkedPosition';
-import { SampleLabel } from './SampleLabel';
 
 export function PositionList({ positions }: { positions: Position[] }) {
   if (positions.length === 0) return <p className="text-lg">{careers.empty}</p>;
@@ -13,10 +12,7 @@ export function PositionList({ positions }: { positions: Position[] }) {
         <details key={p.id} id={`job-${p.slug}`} className="group border-b border-line wrap-anywhere">
           <summary className="flex items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
             <span>
-              <span className="flex flex-wrap items-center gap-3">
-                <h3 className="text-xl group-hover:text-accent">{p.title}</h3>
-                {p.isSample && <SampleLabel text="Sample position" />}
-              </span>
+              <h3 className="text-xl group-hover:text-accent">{p.title}</h3>
               <span className="mt-1 block">
                 {p.department} · {p.location} · {p.jobType}
               </span>

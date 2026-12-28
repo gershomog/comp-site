@@ -6,9 +6,13 @@ test('a shared link opens its position', async ({ page }) => {
   await expect(page.locator('#job-data-engineer')).not.toHaveAttribute('open', '');
 });
 
-test('sample positions are labelled', async ({ page }) => {
+test('public pages show no sample or draft badges', async ({ page }) => {
   await page.goto('/careers');
-  await expect(page.getByText('Sample position').first()).toBeVisible();
+  await expect(page.locator('main details').first()).toBeVisible();
+  await expect(page.getByText(/sample position/i)).toHaveCount(0);
+  await page.goto('/privacy');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText(/draft|legal review/i)).toHaveCount(0);
 });
 
 test('a damaged link still shows the page', async ({ page }) => {

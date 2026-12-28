@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/Container';
-import { SampleLabel } from '@/components/SampleLabel';
 import { site } from '@/config/site';
 import { privacy } from '@/content/privacy';
 
@@ -10,7 +9,6 @@ export default function PrivacyPage() {
   return (
     <Container className="py-14 sm:py-20">
       <div className="max-w-3xl">
-        {privacy.status !== 'confirmed' && <SampleLabel text="Draft: needs legal review" className="mb-4" />}
         <h1 className="text-4xl sm:text-[2.75rem]">Privacy policy</h1>
         <p className="mt-6 text-lg">{privacy.intro}</p>
         {privacy.sections.map((section) => (
