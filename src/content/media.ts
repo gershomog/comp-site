@@ -26,10 +26,21 @@ export const images: Record<ImageKey, SiteImage> = {
   office: { src: '/images/office.jpg', alt: 'Bright office with a round table and glass-walled meeting rooms', width: 1800, height: 1350, status: 'placeholder' },
 };
 
-export const companyVideo: { src: string; poster: string; captions: string; title: string; status: ReviewStatus } = {
+export const companyVideo: {
+  src: string;
+  poster: string;
+  /** Path to a .vtt file. Needed when the video contains speech. */
+  captions: string | null;
+  title: string;
+  width: number;
+  height: number;
+  status: ReviewStatus;
+} = {
   src: '/video/company.mp4',
   poster: '/video/company-poster.jpg',
-  captions: '/video/company.vtt',
-  title: 'How our team works',
-  status: 'placeholder',
+  captions: null,
+  title: 'Company video',
+  width: 1280,
+  height: 684,
+  status: 'unconfirmed',
 };

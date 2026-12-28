@@ -19,7 +19,7 @@ export function contentItems(): Item[] {
     { name: 'Privacy policy (needs legal review)', status: privacy.status },
     ...testimonials.map((t, i) => ({ name: `Testimonial ${i + 1}`, status: t.status })),
     ...Object.values(images).map((i) => ({ name: `Photo ${i.src}`, status: i.status })),
-    { name: 'Company video', status: companyVideo.status },
+    { name: 'Company video (confirm you have the right to use it)', status: companyVideo.status },
   ];
 }
 

@@ -13,7 +13,8 @@ When an item is finished, change its `status` to `'confirmed'` in the file named
 - [ ] Company story and values: `src/content/about.ts`
 - [ ] Careers page text: `src/content/careers.ts`
 - [ ] Real testimonials, used with permission: `src/content/testimonials.ts`
-- [ ] Real photos and company video with captions: `src/content/media.ts`
+- [ ] Company video: confirm you own it or have permission to use everything in it, including the music
+- [ ] Real photos: `src/content/media.ts`
 - [ ] Sample positions removed in the admin area, and real ones added
 
 ## Legal

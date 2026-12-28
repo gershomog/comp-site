@@ -26,7 +26,7 @@ test('every media file exists and is credited', () => {
     expect(credits).toContain(src);
   }
   expect(existsSync(`public${companyVideo.poster}`)).toBe(true);
-  expect(existsSync(`public${companyVideo.captions}`)).toBe(true);
+  if (companyVideo.captions) expect(existsSync(`public${companyVideo.captions}`)).toBe(true);
 });
 
 test('unconfirmed testimonials do not name anyone', () => {

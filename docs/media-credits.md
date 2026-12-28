@@ -1,9 +1,8 @@
 # Photo and video credits
 
-All files below are free for commercial use and may be edited. Attribution is not required.
-Licenses: [Unsplash License](https://unsplash.com/license) and [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree). Checked on 2026-12-28.
+The photos are free for commercial use and may be edited, without attribution, under the [Unsplash License](https://unsplash.com/license). Checked on 2026-12-28.
 
-They are stand-ins. The people shown do not work for the company, so replace these files with real photos and video before launch.
+They are stand-ins. The people shown do not work for the company, so replace them with real photos before launch.
 
 | File | Source | Author | License |
 |---|---|---|---|
@@ -16,5 +15,5 @@ They are stand-ins. The people shown do not work for the company, so replace the
 | /images/team-around-laptop.jpg | https://unsplash.com/photos/yd_RKGH_RH4 | Vitaly Gariev | Unsplash |
 | /images/planning-session.jpg | https://unsplash.com/photos/wD1LRb9OeEo | Austin Distel | Unsplash |
 | /images/office.jpg | https://unsplash.com/photos/B74lBYC3PXI | Caroline Badran | Unsplash (cropped) |
-| /video/company.mp4 | https://mixkit.co/free-stock-video/business-people-at-work-meeting-4809/ | Mixkit, @stockyana | Mixkit Free (shortened, sound removed) |
-| /video/company-poster.jpg | Still from the video above | Mixkit, @stockyana | Mixkit Free |
+| /video/company.mp4 | Supplied by the company as logo-video.mp4 | To be confirmed | To be confirmed before launch (web copy: smaller, AAC sound) |
+| /video/company-poster.jpg | Still from the video above | To be confirmed | To be confirmed before launch |

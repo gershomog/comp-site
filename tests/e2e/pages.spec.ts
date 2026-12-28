@@ -15,17 +15,21 @@ test('home sections appear in the approved order', async ({ page }) => {
   ]);
 });
 
-test('video downloads only when played', async ({ page }) => {
-  const requests: string[] = [];
-  page.on('request', (r) => {
-    if (r.url().endsWith('.mp4')) requests.push(r.url());
+for (const path of ['/', '/about'])
+  test(`${path} shows a plain video player`, async ({ page, request }) => {
+    await page.goto(path);
+    const video = page.locator('video');
+    await expect(video).toBeVisible();
+    await expect(video).toHaveAttribute('controls', '');
+    await expect(video).not.toHaveAttribute('autoplay');
+    // Browsers ignore a click on the picture until they have the video's details.
+    await expect(video).toHaveAttribute('preload', 'metadata');
+    await expect(page.getByText(/play video/i)).toHaveCount(0);
+    const src = await video.locator('source').getAttribute('src');
+    const file = await request.get(src!, { headers: { Range: 'bytes=0-99' } });
+    expect(file.status()).toBe(206);
+    expect(file.headers()['content-type']).toBe('video/mp4');
   });
-  await page.goto('/');
-  await page.waitForTimeout(1000);
-  expect(requests).toHaveLength(0);
-  await page.getByRole('button', { name: /play video/i }).click();
-  await expect.poll(() => requests.length).toBeGreaterThan(0);
-});
 
 for (const [path, h1] of [
   ['/services', 'Our AI services'],
