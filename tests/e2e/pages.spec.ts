@@ -21,6 +21,8 @@ for (const path of ['/', '/about'])
     const video = page.locator('video');
     await expect(video).toBeVisible();
     await expect(video).toHaveAttribute('controls', '');
+    // The recording is not sharp enough to be shown large.
+    expect((await video.boundingBox())!.width).toBeLessThanOrEqual(560);
     await expect(video).not.toHaveAttribute('autoplay');
     // Browsers ignore a click on the picture until they have the video's details.
     await expect(video).toHaveAttribute('preload', 'metadata');

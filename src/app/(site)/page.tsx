@@ -1,10 +1,9 @@
 import { Button } from '@/components/Button';
-import { CompanyVideo } from '@/components/CompanyVideo';
 import { ContactBand } from '@/components/ContactBand';
 import { Container } from '@/components/Container';
 import { Hero } from '@/components/Hero';
 import { Photo } from '@/components/Photo';
-import { PhotoGrid } from '@/components/PhotoGrid';
+import { VideoAndPhotos } from '@/components/VideoAndPhotos';
 import { Section } from '@/components/Section';
 import { ServiceGrid } from '@/components/ServiceGrid';
 import { Steps } from '@/components/Steps';
@@ -42,10 +41,7 @@ export default function HomePage() {
       </Section>
 
       <Section heading="Inside our company" intro={home.insideIntro}>
-        <div className="mb-5">
-          <CompanyVideo />
-        </div>
-        <PhotoGrid images={['teamAtScreen', 'developers', 'planningSession']} />
+        <VideoAndPhotos images={['teamAtScreen', 'developers', 'planningSession']} />
       </Section>
 
       <Section heading="What people say" tinted>

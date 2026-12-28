@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { CompanyVideo } from '@/components/CompanyVideo';
 import { ContactBand } from '@/components/ContactBand';
 import { Hero } from '@/components/Hero';
-import { PhotoGrid } from '@/components/PhotoGrid';
+import { VideoAndPhotos } from '@/components/VideoAndPhotos';
 import { Section } from '@/components/Section';
 import { TextGrid } from '@/components/TextGrid';
 import { about } from '@/content/about';
@@ -24,10 +23,7 @@ export default function AboutPage() {
         <TextGrid items={about.values} />
       </Section>
       <Section heading="Our team at work">
-        <div className="mb-5">
-          <CompanyVideo />
-        </div>
-        <PhotoGrid images={['teamAroundLaptop', 'planningSession', 'developers']} />
+        <VideoAndPhotos images={['teamAroundLaptop', 'planningSession', 'developers']} />
       </Section>
       <ContactBand />
     </>
