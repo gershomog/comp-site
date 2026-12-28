@@ -11,7 +11,7 @@ type Item = { name: string; status: ReviewStatus };
 
 export function contentItems(): Item[] {
   return [
-    { name: 'Company name, logo and contact details', status: site.status },
+    { name: 'Company contact details', status: site.status },
     { name: 'Home page text', status: home.status },
     ...services.map((s) => ({ name: `Services page: ${s.name}`, status: s.status })),
     { name: 'About page text', status: about.status },

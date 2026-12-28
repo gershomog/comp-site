@@ -15,8 +15,8 @@ export type SiteConfig = {
 
 /** Change the company name, logo, color and contact details here. Nothing else needs editing. */
 export const site: SiteConfig = {
-  name: 'Company Name',
-  logo: null,
+  name: 'altogether',
+  logo: { src: '/images/logo-header.png', width: 712, height: 158 },
   accent: '#1e3a8a',
   tagline: 'AI solutions for technology partners in finance and insurance.',
   contact: {
@@ -25,5 +25,6 @@ export const site: SiteConfig = {
     address: '',
   },
   social: [],
+  // Covers the contact details above. The name and logo are final.
   status: 'placeholder',
 };

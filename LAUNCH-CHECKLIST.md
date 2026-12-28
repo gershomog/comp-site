@@ -5,7 +5,8 @@ When an item is finished, change its `status` to `'confirmed'` in the file named
 
 ## Branding and content
 
-- [ ] Company name, logo, accent color, email, phone and address: `src/config/site.ts`
+- [x] Company name and logo
+- [ ] Email, phone, address and accent color: `src/config/site.ts`
 - [ ] Home page text: `src/content/home.ts`
 - [ ] Services. Keep only the solutions you really offer: `src/content/services.ts`
 - [ ] Security statements match what you really do. List a certification only if you hold it.

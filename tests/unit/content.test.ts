@@ -33,3 +33,7 @@ test('unconfirmed testimonials do not name anyone', () => {
   for (const t of testimonials.filter((t) => t.status !== 'confirmed'))
     expect(['Partner name, company', 'Team member name, role']).toContain(t.attribution);
 });
+
+test('service text makes no claims in numbers', () => {
+  expect(JSON.stringify(services)).not.toMatch(/\d+ ?(%|percent|x faster|clients|customers)/i);
+});

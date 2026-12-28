@@ -7,7 +7,7 @@ import { Photo } from '@/components/Photo';
 import { PhotoGrid } from '@/components/PhotoGrid';
 import { SampleLabel } from '@/components/SampleLabel';
 import { Section } from '@/components/Section';
-import { ServiceCard } from '@/components/ServiceCard';
+import { ServiceFeature } from '@/components/ServiceFeature';
 import { Steps } from '@/components/Steps';
 import { Testimonials } from '@/components/Testimonials';
 import { TextGrid } from '@/components/TextGrid';
@@ -30,9 +30,9 @@ export default function HomePage() {
       </Section>
 
       <Section heading="Our AI services" intro={home.servicesIntro} tinted>
-        <div className="grid gap-8 md:grid-cols-2">
-          {services.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
+        <div className="space-y-20">
+          {services.map((service, i) => (
+            <ServiceFeature key={service.slug} service={service} reversed={i % 2 === 1} />
           ))}
         </div>
       </Section>

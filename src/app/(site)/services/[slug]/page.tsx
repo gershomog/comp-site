@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/Button';
 import { ContactBand } from '@/components/ContactBand';
+import { Container } from '@/components/Container';
 import { Hero } from '@/components/Hero';
 import { Section } from '@/components/Section';
+import { SolutionDetails } from '@/components/SolutionDetails';
 import { Steps } from '@/components/Steps';
-import { TextGrid } from '@/components/TextGrid';
 import { services } from '@/content/services';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,12 +49,21 @@ export default async function ServiceDetailPage({ params }: Props) {
         <PlainList items={service.problems} />
       </Section>
       <Section heading="Example solutions" tinted>
-        <TextGrid items={service.solutions} />
+        <SolutionDetails solutions={service.solutions} />
       </Section>
-      <Section heading="How an engagement works">
+      <section className="py-16 sm:py-20">
+        <Container>
+          <p className="font-semibold text-accent">Illustrative example</p>
+          <h2 className="mt-1 text-3xl sm:text-4xl">{service.example.title}</h2>
+          <div className="mt-10">
+            <Steps steps={service.example.steps} />
+          </div>
+        </Container>
+      </section>
+      <Section heading="How an engagement works" tinted>
         <Steps steps={service.steps} />
       </Section>
-      <Section heading="Security and responsible AI" tinted>
+      <Section heading="Security and responsible AI">
         <PlainList items={service.security} />
       </Section>
       <ContactBand />
