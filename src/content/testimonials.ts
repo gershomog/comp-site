@@ -16,4 +16,4 @@ const team: Testimonial = {
 };
 
 /** Use real quotes only, with the person's permission, then set status to 'confirmed' to remove the sample label. */
-export const testimonials: Testimonial[] = [partner, partner, team, team];
+export const testimonials: Testimonial[] = [partner, partner, team];

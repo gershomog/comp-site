@@ -40,8 +40,8 @@ export function Footer() {
           ))}
         </address>
       </Container>
-      <Container className="border-t border-slate-700 py-6 text-sm">
-        <p>© {site.name}. All rights reserved.</p>
+      <Container className="text-sm">
+        <p className="border-t border-slate-700 py-6">© {site.name}. All rights reserved.</p>
       </Container>
     </footer>
   );

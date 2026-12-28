@@ -11,6 +11,7 @@ const port = 3100;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
+  timeout: 20_000,
   workers: 3,
   forbidOnly: !!process.env.CI,
   reporter: 'line',
