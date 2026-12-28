@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ContactBand } from '@/components/ContactBand';
-import { Hero } from '@/components/Hero';
 import { IndustryCard } from '@/components/IndustryCard';
+import { PhotoHero } from '@/components/PhotoHero';
 import { Section } from '@/components/Section';
 import { ServiceGrid } from '@/components/ServiceGrid';
 import { Steps } from '@/components/Steps';
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: 'Our AI services', description: home.
 export default function ServicesPage() {
   return (
     <>
-      <Hero title="Our AI services" intro={home.servicesIntro} image="partnership" />
+      <PhotoHero title="Our AI services" intro={home.servicesIntro} image="partnership" trail={[{ label: 'Services' }]} />
       <Section heading="What we do">
         <ServiceGrid />
       </Section>

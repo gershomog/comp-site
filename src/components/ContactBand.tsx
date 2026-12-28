@@ -4,7 +4,7 @@ import { Container } from './Container';
 
 export function ContactBand() {
   return (
-    <section className="bg-accent">
+    <section className="bg-linear-to-r from-hero to-accent">
       <Container className="flex flex-col items-start justify-between gap-8 py-14 sm:py-16 lg:flex-row lg:items-center">
         <div>
           <h2 className="text-3xl text-white sm:text-4xl">Talk to us</h2>

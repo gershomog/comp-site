@@ -6,6 +6,7 @@ const base =
 const variants = {
   primary: 'bg-accent text-white hover:bg-accent-dark',
   secondary: 'border border-control bg-white text-ink hover:border-accent hover:text-accent',
+  outline: 'border-2 border-white text-white hover:bg-white hover:text-ink focus-visible:outline-white',
 };
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {

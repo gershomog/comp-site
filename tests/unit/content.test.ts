@@ -31,7 +31,7 @@ test('every media file exists and is credited', () => {
 
 test('unconfirmed testimonials do not name anyone', () => {
   for (const t of testimonials.filter((t) => t.status !== 'confirmed'))
-    expect(['Partner name, company', 'Team member name, role']).toContain(t.attribution);
+    expect(['Partner name', 'Team member name']).toContain(t.name);
 });
 
 test('service text makes no claims in numbers', () => {

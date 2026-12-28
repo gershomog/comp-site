@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Button } from '@/components/Button';
 import { ContactBand } from '@/components/ContactBand';
-import { Hero } from '@/components/Hero';
+import { PhotoHero } from '@/components/PhotoHero';
 import { Section } from '@/components/Section';
 import { TextGrid } from '@/components/TextGrid';
 import { services } from '@/content/services';
@@ -40,9 +40,16 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <>
-      <Hero title={service.title} intro={service.summary} image={service.image}>
-        <Button href="/contact">Talk to us</Button>
-      </Hero>
+      <PhotoHero
+        title={service.title}
+        intro={service.summary}
+        image={service.image}
+        trail={[{ label: 'Services', href: '/services' }, { label: service.name }]}
+      >
+        <Button href="/contact" variant="outline">
+          Talk to us
+        </Button>
+      </PhotoHero>
       <Section heading="What we offer">
         <TextGrid items={service.solutions} />
       </Section>

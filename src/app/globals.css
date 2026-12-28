@@ -6,6 +6,7 @@
   --color-accent-dark: color-mix(in oklab, var(--accent) 82%, black);
   --color-tint: color-mix(in oklab, var(--accent) 5%, white);
   --color-ink: #0f172a;
+  --color-hero: color-mix(in oklab, var(--accent) 45%, #020617);
   --color-body: #475569;
   --color-line: #dbe1ea;
   --color-control: #64748b;

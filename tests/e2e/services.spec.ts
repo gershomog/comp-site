@@ -3,10 +3,10 @@ import { coreServices, services } from '../../src/content/services';
 
 test('the header shows the company logo', async ({ page }) => {
   await page.goto('/');
-  const logo = page.getByRole('banner').getByRole('img', { name: 'altogether' });
+  const logo = page.getByRole('banner').getByRole('img', { name: 'wealtogether' });
   await expect(logo).toBeVisible();
   expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  await expect(page).toHaveTitle('altogether');
+  await expect(page).toHaveTitle('wealtogether');
 });
 
 for (const path of ['/', '/services'])

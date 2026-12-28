@@ -10,7 +10,7 @@ test('home sections appear in the approved order', async ({ page }) => {
     'Security and responsible AI',
     'How we see AI',
     'Inside our company',
-    'What people say',
+    'In our partners’ words',
     'Careers',
     'Talk to us',
   ]);

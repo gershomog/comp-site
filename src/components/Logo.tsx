@@ -4,9 +4,9 @@ import { site } from '@/config/site';
 
 export function Logo() {
   return (
-    <Link href="/" className="inline-flex items-center text-xl font-bold tracking-tight text-ink">
+    <Link href="/" className="inline-flex items-center text-xl font-bold tracking-tight text-ink group-data-overlay/header:focus-visible:outline-white">
       {site.logo ? (
-        <Image {...site.logo} alt={site.name} className="h-10 w-auto" unoptimized />
+        <Image {...site.logo} alt={site.name} className="h-6 w-auto sm:h-8 md:group-data-overlay/header:brightness-0 md:group-data-overlay/header:invert" unoptimized />
       ) : (
         site.name
       )}

@@ -1,9 +1,9 @@
 import { Button } from '@/components/Button';
 import { ContactBand } from '@/components/ContactBand';
 import { Container } from '@/components/Container';
-import { Hero } from '@/components/Hero';
 import { Photo } from '@/components/Photo';
 import { PhotoGrid } from '@/components/PhotoGrid';
+import { PhotoHero } from '@/components/PhotoHero';
 import { Section } from '@/components/Section';
 import { ServiceGrid } from '@/components/ServiceGrid';
 import { Steps } from '@/components/Steps';
@@ -15,12 +15,14 @@ import { home } from '@/content/home';
 export default function HomePage() {
   return (
     <>
-      <Hero title={home.title} intro={home.intro} image="clientMeeting" large>
-        <Button href="/services">Our services</Button>
-        <Button href="/careers" variant="secondary">
+      <PhotoHero title={home.title} intro={home.intro} image="officeTower" size="screen">
+        <Button href="/services" variant="secondary" className="focus-visible:outline-white">
+          Our services
+        </Button>
+        <Button href="/careers" variant="outline">
           Careers
         </Button>
-      </Hero>
+      </PhotoHero>
 
       <Section heading="Who we help" intro={home.audience.intro}>
         <TextGrid items={home.audience.items} columns={3} />
@@ -47,8 +49,8 @@ export default function HomePage() {
         <PhotoGrid images={['teamAtScreen', 'developers', 'planningSession']} />
       </Section>
 
-      <Section heading="What people say" tinted>
-        <Testimonials />
+      <Section eyebrow="Partner perspectives" heading="In our partners’ words" aside={home.testimonialsAside} tinted>
+        <Testimonials audience="partner" />
       </Section>
 
       <section className="py-16 sm:py-20">

@@ -30,6 +30,7 @@ export const home = {
     ],
   },
   insideIntro: 'The people, places and working habits behind our solutions.',
+  testimonialsAside: 'What it is like to work with us, from the people who do.',
   careersText:
     'We hire talented people who like careful engineering and useful results. See what it is like to work here and which positions are open.',
   contactText: 'Tell us what you are building and where AI could help. We will reply with clear next steps.',
