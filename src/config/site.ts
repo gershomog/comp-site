@@ -20,11 +20,11 @@ export const site: SiteConfig = {
   accent: '#1e3a8a',
   tagline: 'AI solutions for technology partners in finance and insurance.',
   contact: {
-    email: 'hello@example.com',
+    email: 'contact@altogether.com',
     phone: '',
     address: '',
   },
   social: [],
-  // Covers the contact details above. The name and logo are final.
-  status: 'placeholder',
+  // Covers the contact details above: phone and address are still empty. The name, logo and email are final.
+  status: 'unconfirmed',
 };
