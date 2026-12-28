@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { services } from '../../src/content/services';
+import { coreServices, services } from '../../src/content/services';
 
 test('the header shows the company logo', async ({ page }) => {
   await page.goto('/');
@@ -9,23 +9,25 @@ test('the header shows the company logo', async ({ page }) => {
   await expect(page).toHaveTitle('altogether');
 });
 
-test('the home page explains every solution, not just names it', async ({ page }) => {
-  await page.goto('/');
-  for (const service of services) {
-    await expect(page.getByText(service.lead)).toBeVisible();
-    for (const solution of service.solutions) await expect(page.getByText(solution.text)).toBeVisible();
-  }
-});
+for (const path of ['/', '/services'])
+  test(`${path} lists every service with one short sentence`, async ({ page }) => {
+    await page.goto(path);
+    for (const service of coreServices) {
+      await expect(page.getByRole('heading', { name: service.title, exact: true })).toBeVisible();
+      await expect(page.getByText(service.text)).toBeVisible();
+      expect(service.text.length).toBeLessThanOrEqual(90);
+    }
+  });
 
 for (const service of services)
-  test(`the ${service.name} page goes into detail`, async ({ page }) => {
+  test(`the ${service.name} page shows what we offer`, async ({ page }) => {
     await page.goto(`/services/${service.slug}`);
-    for (const solution of service.solutions) {
-      const block = page.getByRole('article', { name: solution.title });
-      await expect(block.getByText(solution.detail)).toBeVisible();
-      await expect(block.getByRole('listitem')).toHaveText(solution.uses);
-      await expect(block.getByText(solution.control)).toBeVisible();
-    }
-    await expect(page.getByText('Illustrative example')).toBeVisible();
-    await expect(page.getByRole('heading', { name: service.example.title })).toBeVisible();
+    for (const solution of service.solutions) await expect(page.getByText(solution.text)).toBeVisible();
   });
+
+test('no page shows sample tags or "illustrative" notes on photos, video, testimonials or services', async ({ page }) => {
+  for (const path of ['/', '/services', '/services/financial-services', '/services/insurance', '/about', '/careers']) {
+    await page.goto(path);
+    await expect(page.getByText(/illustrative|sample (photo|video|testimonial)/i), path).toHaveCount(0);
+  }
+});

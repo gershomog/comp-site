@@ -15,11 +15,6 @@ test('home sections appear in the approved order', async ({ page }) => {
   ]);
 });
 
-test('sample testimonials are labelled', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByText('Sample testimonial', { exact: true }).first()).toBeVisible();
-});
-
 test('video downloads only when played', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', (r) => {

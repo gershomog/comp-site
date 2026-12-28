@@ -1,5 +1,4 @@
 import { testimonials, type Testimonial } from '@/content/testimonials';
-import { SampleLabel } from './SampleLabel';
 
 export function Testimonials({ audience }: { audience?: Testimonial['audience'] }) {
   const shown = testimonials.filter((t) => !audience || t.audience === audience);
@@ -8,7 +7,6 @@ export function Testimonials({ audience }: { audience?: Testimonial['audience'] 
       {shown.map((t, i) => (
         <li key={i}>
           <figure className="flex h-full flex-col items-start rounded-md border border-line bg-white p-6 sm:p-8">
-            {t.status !== 'confirmed' && <SampleLabel text="Sample testimonial" className="mb-4" />}
             <blockquote className="text-lg text-ink">
               <p>“{t.quote}”</p>
             </blockquote>

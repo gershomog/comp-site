@@ -171,6 +171,10 @@ Going live is a separate step: it needs hosting, a domain, the real branding and
 1. People hired join the company's own team. Placement with partners would need consent to share resumes with third parties and different Careers copy.
 2. The countries the company operates in and hires from are not known yet. Location is plain text on each position, and privacy and retention rules are left to the pre-launch legal review.
 
-## 14. Left to the builder
+## 14. Changes after the first version
+
+- 2026-12-29 [Owner]: services are six short cards, one sentence each, with short industry pages. No worked examples or long explanations. No sample tags on photos, video or testimonials; testimonial slots say a quote will appear there, and the launch check still lists them.
+
+## 15. Left to the builder
 
 Exact copy drafts, page spacing and component design, icon set, choice of typeface, library choices within the stack above, photo selection, and code structure.

@@ -50,7 +50,7 @@ For the logo, put the file in `public`, for example `public/logo.svg`, and set:
 logo: { src: '/logo.svg', width: 160, height: 40 },
 ```
 
-Each item has a `status`. Change it to `'confirmed'` once the content is real and approved. This removes the "Sample" label from the page.
+Each item has a `status`. Change it to `'confirmed'` once the content is real and approved. The website does not mark stock photos, the stock video or empty testimonials, so use `npm run check:launch` to see what is left.
 
 ## Before going live
 

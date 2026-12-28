@@ -13,8 +13,7 @@ export const home = {
       { title: 'Software and service providers', text: 'Offer dependable AI solutions to your finance and insurance clients, with a partner behind you.' },
     ],
   },
-  servicesIntro:
-    'Finance and insurance teams work with long documents, strict rules and customers who expect quick answers. We build AI that fits into the products those teams already use, does the groundwork and shows its sources.',
+  servicesIntro: 'Practical AI for finance and insurance, built into the products your customers already use.',
   steps: [
     { title: 'Understand', text: 'Agree the problem, the data and the rules.' },
     { title: 'Prove', text: 'Test a small working version on realistic examples.' },

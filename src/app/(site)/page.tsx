@@ -5,15 +5,12 @@ import { Container } from '@/components/Container';
 import { Hero } from '@/components/Hero';
 import { Photo } from '@/components/Photo';
 import { PhotoGrid } from '@/components/PhotoGrid';
-import { SampleLabel } from '@/components/SampleLabel';
 import { Section } from '@/components/Section';
-import { ServiceFeature } from '@/components/ServiceFeature';
+import { ServiceGrid } from '@/components/ServiceGrid';
 import { Steps } from '@/components/Steps';
 import { Testimonials } from '@/components/Testimonials';
 import { TextGrid } from '@/components/TextGrid';
 import { home } from '@/content/home';
-import { companyVideo } from '@/content/media';
-import { services } from '@/content/services';
 
 export default function HomePage() {
   return (
@@ -30,11 +27,10 @@ export default function HomePage() {
       </Section>
 
       <Section heading="Our AI services" intro={home.servicesIntro} tinted>
-        <div className="space-y-20">
-          {services.map((service, i) => (
-            <ServiceFeature key={service.slug} service={service} reversed={i % 2 === 1} />
-          ))}
-        </div>
+        <ServiceGrid />
+        <Button href="/services" variant="secondary" className="mt-10">
+          View our services
+        </Button>
       </Section>
 
       <Section heading="How we work">
@@ -48,7 +44,6 @@ export default function HomePage() {
       <Section heading="Inside our company" intro={home.insideIntro}>
         <div className="mb-5">
           <CompanyVideo />
-          {companyVideo.status !== 'confirmed' && <SampleLabel text="Sample video" className="mt-4" />}
         </div>
         <PhotoGrid images={['teamAtScreen', 'developers', 'planningSession']} />
       </Section>
