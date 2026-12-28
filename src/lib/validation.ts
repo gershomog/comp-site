@@ -1,0 +1,39 @@
+import { z } from 'zod';
+import { SUBJECTS } from './form-options';
+
+export type FieldErrors = Record<string, string>;
+
+const required = (max: number, message: string) =>
+  z.string().trim().min(1, message).max(max, `Use up to ${max} characters`);
+const optional = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max, `Use up to ${max} characters`)
+    .transform((value) => value || null);
+const email = required(254, 'Enter your email address').pipe(z.email('Enter an email address like name@example.com'));
+
+export const contactSchema = z.object({
+  name: required(100, 'Enter your name'),
+  email,
+  company: optional(120),
+  subject: z.enum(SUBJECTS, 'Choose a subject'),
+  message: required(4000, 'Enter a message'),
+});
+
+/** The first problem for each field, ready to show beside it. */
+export function fieldErrors(error: z.ZodError): FieldErrors {
+  const errors: FieldErrors = {};
+  for (const issue of error.issues) errors[String(issue.path[0] ?? 'form')] ??= issue.message;
+  return errors;
+}
+
+/** Reads the named text fields from a submitted form. Missing ones become empty text. */
+export function textFields(form: FormData, names: string[]): Record<string, string> {
+  return Object.fromEntries(
+    names.map((name) => {
+      const value = form.get(name);
+      return [name, typeof value === 'string' ? value : ''];
+    }),
+  );
+}

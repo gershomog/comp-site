@@ -1,5 +1,5 @@
 import { getDb } from './db';
-import type { JobType } from './job-types';
+import type { JobType } from './form-options';
 
 export type PositionInput = {
   title: string;
