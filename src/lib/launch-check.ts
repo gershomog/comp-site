@@ -3,6 +3,7 @@ import { about } from '@/content/about';
 import { careers } from '@/content/careers';
 import { home } from '@/content/home';
 import { companyVideo, images } from '@/content/media';
+import { positions } from '@/content/positions';
 import { privacy } from '@/content/privacy';
 import { services } from '@/content/services';
 import { testimonials } from '@/content/testimonials';
@@ -16,6 +17,7 @@ export function contentItems(): Item[] {
     ...services.map((s) => ({ name: `Services page: ${s.name}`, status: s.status })),
     { name: 'About page text', status: about.status },
     { name: 'Careers page text', status: careers.status },
+    ...positions.map((p) => ({ name: `Position: ${p.title}`, status: p.status })),
     { name: 'Privacy policy (needs legal review)', status: privacy.status },
     ...testimonials.map((t, i) => ({ name: `Testimonial ${i + 1}`, status: t.status })),
     ...Object.values(images).map((i) => ({ name: `Photo ${i.src}`, status: i.status })),

@@ -1,3 +1,4 @@
+import { site } from '@/config/site';
 import type { FieldErrors } from './validation';
 
 export type FormResult = { ok: true } | { ok: false; status: 400 | 413 | 429 | 500; errors: FieldErrors };
@@ -15,5 +16,5 @@ export const failures = {
   notAForm: { ok: false, status: 400, errors: { form: 'We could not read this form. Reload the page and try again.' } },
   tooLarge: { ok: false, status: 413, errors: { form: 'This is too large to send.' } },
   tooMany: { ok: false, status: 429, errors: { form: 'Too many attempts. Please wait a few minutes and try again.' } },
-  notSaved: { ok: false, status: 500, errors: { form: 'We could not save this. Please try again.' } },
+  notSent: { ok: false, status: 500, errors: { form: `We could not send this. Please email us at ${site.contact.email} instead.` } },
 } satisfies Record<string, FormResult>;

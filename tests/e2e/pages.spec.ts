@@ -50,7 +50,13 @@ for (const [path, h1] of [
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
   });
 
-test('unknown addresses show a helpful 404', async ({ page }) => {
-  expect((await page.goto('/services/nope'))!.status()).toBe(404);
-  await expect(page.getByRole('link', { name: 'Go to homepage' })).toBeVisible();
-});
+for (const path of ['/nope', '/services/nope', '/some/deep/address'])
+  test(`${path} shows a helpful 404 with the menu and footer`, async ({ page }) => {
+    expect((await page.goto(path))!.status()).toBe(404);
+    await expect(page).toHaveTitle(/^Page not found/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+    await expect(page.getByRole('banner')).toHaveCount(1);
+    await expect(page.getByRole('contentinfo')).toHaveCount(1);
+    await page.getByRole('link', { name: 'Go to homepage' }).click();
+    await expect(page).toHaveURL('/');
+  });

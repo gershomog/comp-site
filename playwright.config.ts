@@ -1,10 +1,5 @@
-import { mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
-
-// Workers load this file too, so the folder is created once and shared through the environment.
-process.env.DATA_DIR = process.env.E2E_DATA_DIR ??= mkdtempSync(join(tmpdir(), 'company-site-e2e-'));
+import { SMTP_PORT } from './tests/e2e/smtp-port';
 
 const port = 3100;
 
@@ -21,6 +16,11 @@ export default defineConfig({
     command: `npx next start -p ${port}`,
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
-    env: { DATA_DIR: process.env.DATA_DIR!, SITE_URL: `http://localhost:${port}` },
+    env: {
+      SITE_URL: `http://localhost:${port}`,
+      SMTP_URL: `smtp://127.0.0.1:${SMTP_PORT}`,
+      NOTIFY_FROM: 'site@example.com',
+      NOTIFY_TO: 'team@example.com',
+    },
   },
 });

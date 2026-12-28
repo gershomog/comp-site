@@ -2,17 +2,18 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { site } from '@/config/site';
 import { MAX_RESUME_BYTES } from '@/lib/form-options';
 import { Button } from './Button';
 import { FieldError, FormAlert, FormField, FormSuccess, TrapField } from './FormField';
 import { useFormSubmit } from './useFormSubmit';
 import { useHydrated } from './useHydrated';
 
-type Props = { positions: { id: number; title: string }[]; sentBefore: boolean; failedBefore: boolean };
+type Props = { positions: { slug: string; title: string }[]; sentBefore: boolean; failedBefore: boolean };
 
 function checkSize(form: HTMLFormElement): Record<string, string> {
   const file = (form.elements.namedItem('resume') as HTMLInputElement).files?.[0];
-  return file && file.size > MAX_RESUME_BYTES ? { resume: 'Use a file up to 5 MB' } : {};
+  return file && file.size > MAX_RESUME_BYTES ? { resume: 'Use a file up to 4 MB' } : {};
 }
 
 export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) {
@@ -21,9 +22,9 @@ export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) 
   // "Apply for this position" links jump here and choose their position.
   useEffect(() => {
     const choose = (event: MouseEvent) => {
-      const id = (event.target as Element).closest<HTMLElement>('[data-apply]')?.dataset.apply;
+      const slug = (event.target as Element).closest<HTMLElement>('[data-apply]')?.dataset.apply;
       const select = formRef.current?.elements.namedItem('position') as HTMLSelectElement | undefined;
-      if (id && select) select.value = id;
+      if (slug && select) select.value = slug;
     };
     document.addEventListener('click', choose);
     return () => document.removeEventListener('click', choose);
@@ -36,11 +37,11 @@ export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) 
 
   return (
     <form ref={formRef} onSubmit={onSubmit} action="/api/applications" method="post" encType="multipart/form-data" noValidate={hydrated} className="relative max-w-2xl space-y-6">
-      <FormAlert message={errors.form ?? (failedBefore ? 'We could not send this. Check the form and try again.' : undefined)} />
+      <FormAlert message={errors.form ?? (failedBefore ? `We could not send this. Check the form and try again, or email us at ${site.contact.email}.` : undefined)} />
       <FormField label="Position" name="position" as="select" error={errors.position}>
         <option value="general">General application</option>
         {positions.map((p) => (
-          <option key={p.id} value={p.id}>
+          <option key={p.slug} value={p.slug}>
             {p.title}
           </option>
         ))}
@@ -49,7 +50,7 @@ export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) 
       <FormField label="Email" name="email" type="email" autoComplete="email" maxLength={254} error={errors.email} />
       <FormField label="Phone" name="phone" type="tel" optional autoComplete="tel" maxLength={40} error={errors.phone} />
       <FormField label="LinkedIn or portfolio link" name="link" type="url" optional maxLength={300} placeholder="https://" error={errors.link} />
-      <FormField label="Resume" name="resume" type="file" hint="PDF or DOCX, up to 5 MB" accept=".pdf,.docx" error={errors.resume} />
+      <FormField label="Resume" name="resume" type="file" hint="PDF or DOCX, up to 4 MB" accept=".pdf,.docx" error={errors.resume} />
       <FormField label="Message" name="message" as="textarea" optional maxLength={4000} error={errors.message} />
       <div>
         <div className="flex items-start gap-3">

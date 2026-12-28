@@ -1,5 +1,6 @@
 'use client';
 
+import { site } from '@/config/site';
 import { SUBJECTS } from '@/lib/form-options';
 import { Button } from './Button';
 import { FormAlert, FormField, FormSuccess, TrapField } from './FormField';
@@ -18,7 +19,7 @@ export function ContactForm({ sentBefore, failedBefore }: Props) {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} action="/api/contact" method="post" encType="multipart/form-data" noValidate={hydrated} className="relative space-y-6">
-      <FormAlert message={errors.form ?? (failedBefore ? 'We could not send this. Check the form and try again.' : undefined)} />
+      <FormAlert message={errors.form ?? (failedBefore ? `We could not send this. Check the form and try again, or email us at ${site.contact.email}.` : undefined)} />
       <FormField label="Name" name="name" autoComplete="name" maxLength={100} error={errors.name} />
       <FormField label="Work email" name="email" type="email" autoComplete="email" maxLength={254} error={errors.email} />
       <FormField label="Company" name="company" optional autoComplete="organization" maxLength={120} error={errors.company} />

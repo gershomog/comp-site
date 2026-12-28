@@ -15,7 +15,7 @@ When an item is finished, change its `status` to `'confirmed'` in the file named
 - [ ] Real testimonials, used with permission: `src/content/testimonials.ts`
 - [ ] Company video: confirm you own it or have permission to use everything in it, including the music
 - [ ] Real photos: `src/content/media.ts`
-- [ ] Sample positions removed in the admin area, and real ones added
+- [ ] Sample positions replaced with real ones: `src/content/positions.ts`
 
 ## Legal
 
@@ -25,9 +25,6 @@ When an item is finished, change its `status` to `'confirmed'` in the file named
 
 ## Going live
 
-- [ ] Hosting chosen, with permanent storage
 - [ ] Domain name and HTTPS set up, and `SITE_URL` set to the public address
-- [ ] Admin accounts created with strong passwords
-- [ ] Email notices configured and tested
-- [ ] Backups scheduled, stored on another machine, and a restore tested
-- [ ] One test message and one test application sent on the live site, then deleted
+- [ ] Email settings filled in, so the contact and application forms work: `docs/deployment.md`
+- [ ] One test message and one test application sent on the live site, and both emails received

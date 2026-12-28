@@ -2,17 +2,13 @@ type Entry = { count: number; resetAt: number };
 
 const entries = new Map<string, Entry>();
 
-/** Counts one attempt and says whether it is allowed. Kept in memory, which suits a single server. */
+/** Counts one attempt and says whether it is allowed. Kept in memory, so each running copy of the site counts separately. */
 export function checkRateLimit(key: string, limit: number, windowMs: number, now = Date.now()): boolean {
   if (entries.size > 10_000) for (const [k, e] of entries) if (e.resetAt < now) entries.delete(k);
   let entry = entries.get(key);
   if (!entry || entry.resetAt < now) entries.set(key, (entry = { count: 0, resetAt: now + windowMs }));
   entry.count++;
   return entry.count <= limit;
-}
-
-export function clearRateLimit(key: string): void {
-  entries.delete(key);
 }
 
 /**

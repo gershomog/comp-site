@@ -26,10 +26,10 @@ test('a file that is too large is caught before sending', async ({ page }) => {
   await page.getByLabel('Resume').setInputFiles({
     name: 'big.pdf',
     mimeType: 'application/pdf',
-    buffer: Buffer.alloc(5 * 1024 * 1024 + 1),
+    buffer: Buffer.alloc(4 * 1024 * 1024 + 1),
   });
   await page.getByRole('button', { name: 'Send application' }).click();
-  await expect(page.getByText('Use a file up to 5 MB')).toBeVisible();
+  await expect(page.getByText('Use a file up to 4 MB')).toBeVisible();
   await expect(page.getByLabel('Full name')).toHaveValue('Sam Lee');
 });
 

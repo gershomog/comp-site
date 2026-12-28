@@ -1,30 +1,32 @@
-import { existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { POST } from '@/app/api/applications/route';
-import { deleteApplication, listApplications } from '@/lib/applications';
-import { getDb } from '@/lib/db';
-import { createPosition, deletePosition, updatePosition, type Position } from '@/lib/positions';
-import { resumePath } from '@/lib/resume-files';
-import { fixture, input, uploadedFiles, withTempDataDir } from './helpers';
+import { site } from '@/config/site';
+import { positions } from '@/content/positions';
+import { fixture, setUpEmail } from './helpers';
 
-withTempDataDir();
-
-type Fields = Record<string, string | File | undefined>;
-let position: Position;
-let valid: Fields;
+const { sendMail } = vi.hoisted(() => ({ sendMail: vi.fn() }));
+vi.mock('nodemailer', () => ({ default: { createTransport: () => ({ sendMail }) } }));
 
 beforeEach(() => {
-  position = createPosition(input);
-  valid = {
-    position: String(position.id),
-    name: 'Sam Lee',
-    email: 'sam@example.com',
-    phone: '',
-    link: '',
-    message: '',
-    consent: 'on',
-    resume: fixture('resume.pdf'),
-  };
+  sendMail.mockReset().mockResolvedValue({});
+  setUpEmail();
 });
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
+
+type Fields = Record<string, string | File | undefined>;
+const valid: Fields = {
+  position: positions[0].slug,
+  name: 'Sam Lee',
+  email: 'sam@example.com',
+  phone: '',
+  link: '',
+  message: '',
+  consent: 'on',
+  resume: fixture('resume.pdf'),
+};
 
 function apply(fields: Fields, headers: Record<string, string> = {}) {
   const body = new FormData();
@@ -32,40 +34,46 @@ function apply(fields: Fields, headers: Record<string, string> = {}) {
   return POST(new Request('http://localhost/api/applications', { method: 'POST', body, headers }));
 }
 
-test('stores the application and its file, keeping the original name', async () => {
+test('emails the application with the resume attached, keeping the original name', async () => {
   const res = await apply({ ...valid, name: 'José Ñúñez', resume: fixture('resume.pdf', '履歴書.pdf') });
   expect(res.status).toBe(200);
-  const [a] = listApplications();
-  expect(a).toMatchObject({ name: 'José Ñúñez', resumeName: '履歴書.pdf', positionTitle: 'AI Engineer', phone: null });
-  expect(existsSync(resumePath(a.resumeFile))).toBe(true);
+  const mail = sendMail.mock.calls[0][0];
+  expect(mail).toMatchObject({
+    to: 'team@example.com',
+    replyTo: { name: 'José Ñúñez', address: 'sam@example.com' },
+    subject: `Job application: ${positions[0].title}`,
+  });
+  expect(mail.text).not.toContain('Phone');
+  expect(mail.attachments).toHaveLength(1);
+  expect(mail.attachments[0].filename).toBe('履歴書.pdf');
+  expect(readFileSync('tests/fixtures/resume.pdf').equals(mail.attachments[0].content)).toBe(true);
 });
 
 test('accepts a general application', async () => {
   expect((await apply({ ...valid, position: 'general' })).status).toBe(200);
-  expect(listApplications()[0]).toMatchObject({ positionId: null, positionTitle: 'General application' });
+  expect(sendMail.mock.calls[0][0].subject).toBe('Job application: General application');
 });
 
 test('a position that closed meanwhile gives a clear error', async () => {
-  updatePosition(position.id, { ...input, isOpen: false });
-  const res = await apply(valid);
+  const res = await apply({ ...valid, position: 'no-longer-listed' });
   expect(res.status).toBe(400);
   expect((await res.json()).errors.position).toBe(
     'This position has closed. Choose another or send a general application.',
   );
-  expect(uploadedFiles()).toHaveLength(0);
+  expect(sendMail).not.toHaveBeenCalled();
+});
+
+test('never says thank you when the email could not be sent', async () => {
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  sendMail.mockRejectedValue(new Error('mail server down'));
+  const res = await apply(valid);
+  expect(res.status).toBe(500);
+  expect((await res.json()).errors.form).toContain(site.contact.email);
 });
 
 test('shows every problem at once, including the resume', async () => {
   const { errors } = await (await apply({ ...valid, name: '', resume: undefined })).json();
   expect(errors).toEqual({ name: 'Enter your full name', resume: 'Choose your resume' });
-});
-
-test('a failed save leaves no file behind', async () => {
-  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-  getDb().exec('DROP TABLE applications');
-  expect((await apply(valid)).status).toBe(500);
-  expect(uploadedFiles()).toHaveLength(0);
-  log.mockRestore();
 });
 
 test('consent is required and unsafe links are refused', async () => {
@@ -76,27 +84,18 @@ test('consent is required and unsafe links are refused', async () => {
 test('a request that is far too large is refused before it is read', async () => {
   const res = await apply(valid, { 'content-length': String(7 * 1024 * 1024) });
   expect(res.status).toBe(413);
-  expect((await res.json()).errors.resume).toBe('Use a file up to 5 MB');
+  expect((await res.json()).errors.resume).toBe('Use a file up to 4 MB');
 });
 
 test('works without JavaScript', async () => {
   expect((await apply(valid, { accept: 'text/html' })).headers.get('location')).toBe('/careers?sent=1#apply');
 });
 
-test('deleting a position keeps the application; deleting the application deletes its file', async () => {
-  await apply(valid);
-  deletePosition(position.id);
-  expect(listApplications()[0]).toMatchObject({ positionId: null, positionTitle: 'AI Engineer' });
-  deleteApplication(listApplications()[0].id);
-  expect(listApplications()).toHaveLength(0);
-  expect(uploadedFiles()).toHaveLength(0);
-});
-
 test.each([
   ['CV.hta', 'CV.hta.pdf'],
   ['resume', 'resume.pdf'],
   ['CV.PDF', 'CV.PDF'],
-])('a PDF sent as %s downloads as %s', async (sent, saved) => {
+])('a PDF sent as %s is attached as %s', async (sent, attached) => {
   await apply({ ...valid, resume: fixture('resume.pdf', sent) });
-  expect(listApplications()[0].resumeName).toBe(saved);
+  expect(sendMail.mock.calls[0][0].attachments[0].filename).toBe(attached);
 });
