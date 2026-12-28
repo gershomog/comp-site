@@ -12,7 +12,8 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "check:launch": "tsx scripts/check-launch.ts",
+    "seed:samples": "node --env-file-if-exists=.env.local --import tsx scripts/seed-samples.ts",
+    "check:launch": "node --env-file-if-exists=.env.local --import tsx scripts/check-launch.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check": "concurrently --group -n types,lint,unit \"npm run typecheck\" \"npm run lint\" \"npm test\""

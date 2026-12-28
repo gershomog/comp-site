@@ -1,6 +1,10 @@
 import { contentItems, findLaunchIssues } from '@/lib/launch-check';
+import { listPositions } from '@/lib/positions';
 
-const issues = findLaunchIssues(contentItems());
+const samplePositions = listPositions()
+  .filter((p) => p.isSample)
+  .map((p) => ({ name: `Sample position "${p.title}"`, status: 'placeholder' as const }));
+const issues = findLaunchIssues([...contentItems(), ...samplePositions]);
 
 if (issues.length > 0) {
   console.log(`Not ready to launch. ${issues.length} items still need attention:\n`);
