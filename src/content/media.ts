@@ -38,7 +38,8 @@ export const companyVideo: {
   height: number;
   status: ReviewStatus;
 } = {
-  src: '/video/company.mp4',
+  // Smaller copy of logo-video.mp4, with sound that plays in every browser. The site needs this file.
+  src: '/video/logo-video-web.mp4',
   poster: '/video/company-poster.jpg',
   captions: null,
   title: 'Company video',
