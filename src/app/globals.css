@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-accent: var(--accent);
+  --color-accent-dark: color-mix(in oklab, var(--accent) 82%, black);
+  --color-tint: color-mix(in oklab, var(--accent) 5%, white);
+  --color-ink: #0f172a;
+  --color-body: #475569;
+  --color-line: #dbe1ea;
+  --color-control: #64748b;
+  --color-danger: #b42318;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-body antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance text-ink;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  footer :focus-visible {
+    outline-color: white;
+  }
+}
