@@ -1,0 +1,44 @@
+import { expect, test } from '@playwright/test';
+import { fillApplication, sendApplication } from './helpers';
+
+test('double-clicking sends one application', async ({ page }) => {
+  let posts = 0;
+  await page.route('**/api/applications', async (route) => {
+    posts++;
+    await new Promise((done) => setTimeout(done, 1000));
+    await route.continue();
+  });
+  await fillApplication(page);
+  await page.getByRole('button', { name: 'Send application' }).dblclick();
+  await expect(page.getByRole('status')).toContainText('Thank you');
+  expect(posts).toBe(1);
+});
+
+test('applying from a position selects it in the form', async ({ page }) => {
+  await page.goto('/careers#data-engineer');
+  await page.locator('#data-engineer').getByRole('link', { name: 'Apply for this position' }).click();
+  await expect(page.getByLabel('Position').locator('option:checked')).toHaveText('Data Engineer');
+  await expect(page.getByLabel('Position')).toBeInViewport();
+});
+
+test('a file that is too large is caught before sending', async ({ page }) => {
+  await fillApplication(page);
+  await page.getByLabel('Resume').setInputFiles({
+    name: 'big.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.alloc(5 * 1024 * 1024 + 1),
+  });
+  await page.getByRole('button', { name: 'Send application' }).click();
+  await expect(page.getByText('Use a file up to 5 MB')).toBeVisible();
+  await expect(page.getByLabel('Full name')).toHaveValue('Sam Lee');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('an application still sends', async ({ page }) => {
+    await fillApplication(page);
+    await sendApplication(page);
+    expect(new URL(page.url()).search).toBe('?sent=1');
+  });
+});

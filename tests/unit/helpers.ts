@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { closeDb } from '@/lib/db';
@@ -26,3 +26,12 @@ export const input: PositionInput = {
   requirements: 'Know things.',
   isOpen: true,
 };
+
+export function fixture(file: 'resume.pdf' | 'resume.docx', name: string = file): File {
+  return new File([new Uint8Array(readFileSync(`tests/fixtures/${file}`))], name);
+}
+
+export function uploadedFiles(): string[] {
+  const folder = join(process.env.DATA_DIR!, 'uploads');
+  return existsSync(folder) ? readdirSync(folder) : [];
+}

@@ -29,6 +29,13 @@ export function PositionList({ positions }: { positions: Position[] }) {
             <FormattedText text={p.description} />
             <h4 className="mt-6 mb-3 font-semibold text-ink">What we are looking for</h4>
             <FormattedText text={p.requirements} />
+            <a
+              href="#apply"
+              data-apply={p.id}
+              className="mt-8 inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-accent-dark"
+            >
+              Apply for this position
+            </a>
           </div>
         </details>
       ))}

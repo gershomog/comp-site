@@ -37,3 +37,19 @@ export function textFields(form: FormData, names: string[]): Record<string, stri
     }),
   );
 }
+
+export const GENERAL_APPLICATION = 'general';
+
+export const applicationSchema = z.object({
+  position: z.string(),
+  name: required(100, 'Enter your full name'),
+  email,
+  phone: optional(40),
+  link: optional(300).refine((value) => value === null || isWebAddress(value), 'Enter a full address starting with https://'),
+  message: optional(4000),
+  consent: z.literal('on', 'Confirm that you agree so we can process your application'),
+});
+
+function isWebAddress(value: string): boolean {
+  return URL.canParse(value) && ['http:', 'https:'].includes(new URL(value).protocol);
+}

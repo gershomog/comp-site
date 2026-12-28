@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
+import { ApplicationForm } from '@/components/ApplicationForm';
 import { Button } from '@/components/Button';
 import { Hero } from '@/components/Hero';
 import { PhotoGrid } from '@/components/PhotoGrid';
@@ -12,8 +13,11 @@ import { listOpenPositions } from '@/lib/positions';
 
 export const metadata: Metadata = { title: careers.title, description: careers.intro };
 
-export default async function CareersPage() {
+type Props = { searchParams: Promise<{ sent?: string; error?: string }> };
+
+export default async function CareersPage({ searchParams }: Props) {
   await connection();
+  const { sent, error } = await searchParams;
   const positions = listOpenPositions();
   return (
     <>
@@ -31,6 +35,13 @@ export default async function CareersPage() {
       </Section>
       <Section heading="Open positions" id="open-positions">
         <PositionList positions={positions} />
+      </Section>
+      <Section heading="Apply" intro="Choose a position, or send a general application if none of them fits." id="apply" tinted>
+        <ApplicationForm
+          positions={positions.map(({ id, title }) => ({ id, title }))}
+          sentBefore={sent === '1'}
+          failedBefore={error === '1'}
+        />
       </Section>
     </>
   );
