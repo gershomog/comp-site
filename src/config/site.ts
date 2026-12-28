@@ -15,12 +15,12 @@ export type SiteConfig = {
 
 /** Change the company name, logo, color and contact details here. Nothing else needs editing. */
 export const site: SiteConfig = {
-  name: 'wealtogether',
-  logo: { src: '/images/logo-header.png', width: 759, height: 107 },
-  accent: '#0018a0',
+  name: 'tekkens',
+  logo: { src: '/images/logo-header.png', width: 663, height: 128 },
+  accent: '#001da8',
   tagline: 'AI solutions for technology partners in finance and insurance.',
   contact: {
-    email: 'contact@wealtogether.com',
+    email: 'contact@tekkens.com',
     phone: '',
     address: '',
   },
