@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SUBJECTS } from './form-options';
+import { JOB_TYPES, SUBJECTS } from './form-options';
 
 export type FieldErrors = Record<string, string>;
 
@@ -53,3 +53,13 @@ export const applicationSchema = z.object({
 function isWebAddress(value: string): boolean {
   return URL.canParse(value) && ['http:', 'https:'].includes(new URL(value).protocol);
 }
+
+export const positionSchema = z.object({
+  title: required(120, 'Enter a title'),
+  department: required(80, 'Enter a department'),
+  location: required(80, 'Enter a location'),
+  jobType: z.enum(JOB_TYPES, 'Choose a job type'),
+  description: required(10_000, 'Enter a description'),
+  requirements: required(5000, 'Enter the requirements'),
+  isOpen: z.string().transform((value) => value === 'on'),
+});
