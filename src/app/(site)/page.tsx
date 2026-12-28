@@ -3,12 +3,13 @@ import { ContactBand } from '@/components/ContactBand';
 import { Container } from '@/components/Container';
 import { Hero } from '@/components/Hero';
 import { Photo } from '@/components/Photo';
-import { VideoAndPhotos } from '@/components/VideoAndPhotos';
+import { PhotoGrid } from '@/components/PhotoGrid';
 import { Section } from '@/components/Section';
 import { ServiceGrid } from '@/components/ServiceGrid';
 import { Steps } from '@/components/Steps';
 import { Testimonials } from '@/components/Testimonials';
 import { TextGrid } from '@/components/TextGrid';
+import { VideoSection } from '@/components/VideoSection';
 import { home } from '@/content/home';
 
 export default function HomePage() {
@@ -40,8 +41,10 @@ export default function HomePage() {
         <TextGrid items={home.trust.items} />
       </Section>
 
+      <VideoSection />
+
       <Section heading="Inside our company" intro={home.insideIntro}>
-        <VideoAndPhotos images={['teamAtScreen', 'developers', 'planningSession']} />
+        <PhotoGrid images={['teamAtScreen', 'developers', 'planningSession']} />
       </Section>
 
       <Section heading="What people say" tinted>

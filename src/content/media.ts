@@ -32,6 +32,8 @@ export const companyVideo: {
   /** Path to a .vtt file. Needed when the video contains speech. */
   captions: string | null;
   title: string;
+  heading: string;
+  text: string;
   width: number;
   height: number;
   status: ReviewStatus;
@@ -40,6 +42,8 @@ export const companyVideo: {
   poster: '/video/company-poster.jpg',
   captions: null,
   title: 'Company video',
+  heading: 'How we see AI',
+  text: 'AI creates value when people apply it with judgment, experience and care.',
   width: 1280,
   height: 684,
   status: 'unconfirmed',

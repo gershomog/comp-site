@@ -15,7 +15,7 @@ export function CompanyVideo() {
       width={width}
       height={height}
       aria-label={title}
-      className="h-auto w-full rounded-md bg-ink"
+      className="h-auto w-full rounded-md bg-black focus-visible:outline-white"
     >
       <source src={src} type="video/mp4" />
       {captions && <track kind="captions" src={captions} srcLang="en" label="English" default />}

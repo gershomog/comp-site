@@ -8,6 +8,7 @@ test('home sections appear in the approved order', async ({ page }) => {
     'Our AI services',
     'How we work',
     'Security and responsible AI',
+    'How we see AI',
     'Inside our company',
     'What people say',
     'Careers',
@@ -21,6 +22,10 @@ for (const path of ['/', '/about'])
     const video = page.locator('video');
     await expect(video).toBeVisible();
     await expect(video).toHaveAttribute('controls', '');
+    // The video has a section of its own, without photos.
+    const section = page.locator('main section', { has: video });
+    await expect(section.getByRole('heading')).toHaveText('How we see AI');
+    await expect(section.locator('img')).toHaveCount(0);
     // The recording is not sharp enough to be shown large.
     expect((await video.boundingBox())!.width).toBeLessThanOrEqual(560);
     await expect(video).not.toHaveAttribute('autoplay');

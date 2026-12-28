@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { ContactBand } from '@/components/ContactBand';
 import { Hero } from '@/components/Hero';
-import { VideoAndPhotos } from '@/components/VideoAndPhotos';
+import { PhotoGrid } from '@/components/PhotoGrid';
 import { Section } from '@/components/Section';
 import { TextGrid } from '@/components/TextGrid';
+import { VideoSection } from '@/components/VideoSection';
 import { about } from '@/content/about';
 
 export const metadata: Metadata = { title: 'About us', description: about.intro };
@@ -22,8 +23,9 @@ export default function AboutPage() {
       <Section heading="What we value" tinted>
         <TextGrid items={about.values} />
       </Section>
+      <VideoSection />
       <Section heading="Our team at work">
-        <VideoAndPhotos images={['teamAroundLaptop', 'planningSession', 'developers']} />
+        <PhotoGrid images={['teamAroundLaptop', 'planningSession', 'developers']} />
       </Section>
       <ContactBand />
     </>
