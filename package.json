@@ -13,6 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "create-admin": "node --env-file-if-exists=.env.local --import tsx scripts/create-admin.ts",
+    "backup": "node --env-file-if-exists=.env.local --import tsx scripts/backup.ts",
     "seed:samples": "node --env-file-if-exists=.env.local --import tsx scripts/seed-samples.ts",
     "check:launch": "node --env-file-if-exists=.env.local --import tsx scripts/check-launch.ts",
     "test": "vitest run",
