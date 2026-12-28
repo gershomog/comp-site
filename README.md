@@ -4,7 +4,7 @@ Public website with a Careers page, a contact form and a private admin area.
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 22 or newer. In a terminal, in this folder:
+You need [Node.js](https://nodejs.org) 22.9 or newer. In a terminal, in this folder:
 
 ```
 npm install

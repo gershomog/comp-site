@@ -35,3 +35,10 @@ test('editing a sample position turns it into a real one', () => {
   updatePosition(id, { ...input, title: 'Real job' });
   expect(getPosition(id)!.isSample).toBe(false);
 });
+
+test('updating a position that no longer exists reports it', () => {
+  const { id } = createPosition(input);
+  expect(updatePosition(id, input)).toBe(true);
+  deletePosition(id);
+  expect(updatePosition(id, input)).toBe(false);
+});

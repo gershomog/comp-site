@@ -27,7 +27,7 @@ export function FormField({ label, name, error, hint, optional, as = 'input', ..
     className: control,
     'aria-invalid': error ? true : undefined,
     'aria-describedby': described,
-    'aria-required': !optional,
+    required: !optional,
   };
   return (
     <div>

@@ -135,3 +135,50 @@ test('an expired session while editing leads to the login page and changes nothi
   await expect(page.getByRole('heading', { name: title })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Changed after logout' })).toHaveCount(0);
 });
+
+test('saving a position that was deleted meanwhile says so and keeps the text', async ({ page, context }) => {
+  await logIn(page);
+  const title = unique('Vanishing');
+  await addPosition(page, title);
+  await page.getByRole('link', { name: title }).click();
+  await page.getByLabel('Department').fill('Research');
+
+  const other = await context.newPage();
+  await other.goto(page.url());
+  other.on('dialog', (dialog) => dialog.accept());
+  await other.getByRole('button', { name: 'Delete position' }).click();
+  await expect(other).toHaveURL('/admin/positions');
+
+  await page.getByRole('button', { name: 'Save position' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'This position was deleted' })).toBeVisible();
+  await expect(page.getByLabel('Department')).toHaveValue('Research');
+});
+
+test.describe('before scripts load', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('delete buttons wait until they can ask first', async ({ page }) => {
+    await logIn(page);
+    await page.goto('/admin/positions');
+    await page.getByRole('link', { name: 'Data Engineer' }).click();
+    await expect(page.getByRole('button', { name: 'Delete position' })).toBeDisabled();
+  });
+
+  test('an invalid position shows the problem, keeps the text and leaves the site running', async ({ page, request }) => {
+    await logIn(page);
+    await page.goto('/admin/positions/new');
+    await page.getByLabel('Title').fill('   ');
+    await page.getByLabel('Department').fill('Finance');
+    await page.getByLabel('Location').fill('Remote');
+    await page.getByLabel('Job type').selectOption('Contract');
+    await page.getByLabel('Description').fill('Something');
+    await page.getByLabel('Requirements').fill('Something');
+    await page.getByLabel(/Open/).uncheck();
+    await page.getByRole('button', { name: 'Save position' }).click({ noWaitAfter: true });
+    expect((await request.get('/', { timeout: 5000 })).ok()).toBe(true);
+    await expect(page.getByText('Enter a title')).toBeVisible();
+    await expect(page.getByLabel('Department')).toHaveValue('Finance');
+    await expect(page.getByLabel('Job type')).toHaveValue('Contract');
+    await expect(page.getByLabel(/Open/)).not.toBeChecked();
+  });
+});

@@ -63,14 +63,15 @@ export function createPosition(input: PositionInput, isSample = false): Position
   return getPosition(Number(lastInsertRowid))!;
 }
 
-/** The link (slug) stays the same so that shared addresses keep working. Saving a sample makes it a real position. */
-export function updatePosition(id: number, input: PositionInput): void {
-  getDb()
+/** The link (slug) stays the same so that shared addresses keep working. Saving a sample makes it a real position. Returns false if it no longer exists. */
+export function updatePosition(id: number, input: PositionInput): boolean {
+  const { changes } = getDb()
     .prepare(
       `UPDATE positions SET title = @title, department = @department, location = @location, job_type = @jobType,
        description = @description, requirements = @requirements, is_open = @isOpen, is_sample = 0 WHERE id = @id`,
     )
     .run({ ...input, isOpen: Number(input.isOpen), id });
+  return changes > 0;
 }
 
 /** Applications for the position are kept, along with the title they were sent for. */

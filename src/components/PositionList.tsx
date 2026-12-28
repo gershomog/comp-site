@@ -10,7 +10,7 @@ export function PositionList({ positions }: { positions: Position[] }) {
     <div className="border-t border-line">
       <OpenLinkedPosition />
       {positions.map((p) => (
-        <details key={p.id} id={p.slug} className="group border-b border-line wrap-anywhere">
+        <details key={p.id} id={`job-${p.slug}`} className="group border-b border-line wrap-anywhere">
           <summary className="flex items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
             <span>
               <span className="flex flex-wrap items-center gap-3">

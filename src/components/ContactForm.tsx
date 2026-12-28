@@ -4,17 +4,20 @@ import { SUBJECTS } from '@/lib/form-options';
 import { Button } from './Button';
 import { FormAlert, FormField, FormSuccess, TrapField } from './FormField';
 import { useFormSubmit } from './useFormSubmit';
+import { useHydrated } from './useHydrated';
 
 type Props = { sentBefore: boolean; failedBefore: boolean };
 
 export function ContactForm({ sentBefore, failedBefore }: Props) {
   const { formRef, onSubmit, errors, pending, sent } = useFormSubmit('/api/contact');
 
+  const hydrated = useHydrated();
+
   if (sent || sentBefore)
     return <FormSuccess title="Thank you for your message" text="We have received it and will reply by email." />;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} action="/api/contact" method="post" encType="multipart/form-data" noValidate className="relative space-y-6">
+    <form ref={formRef} onSubmit={onSubmit} action="/api/contact" method="post" encType="multipart/form-data" noValidate={hydrated} className="relative space-y-6">
       <FormAlert message={errors.form ?? (failedBefore ? 'We could not send this. Check the form and try again.' : undefined)} />
       <FormField label="Name" name="name" autoComplete="name" maxLength={100} error={errors.name} />
       <FormField label="Work email" name="email" type="email" autoComplete="email" maxLength={254} error={errors.email} />

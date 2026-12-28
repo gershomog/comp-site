@@ -15,8 +15,8 @@ test('double-clicking sends one application', async ({ page }) => {
 });
 
 test('applying from a position selects it in the form', async ({ page }) => {
-  await page.goto('/careers#data-engineer');
-  await page.locator('#data-engineer').getByRole('link', { name: 'Apply for this position' }).click();
+  await page.goto('/careers#job-data-engineer');
+  await page.locator('#job-data-engineer').getByRole('link', { name: 'Apply for this position' }).click();
   await expect(page.getByLabel('Position').locator('option:checked')).toHaveText('Data Engineer');
   await expect(page.getByLabel('Position')).toBeInViewport();
 });
@@ -40,5 +40,13 @@ test.describe('without JavaScript', () => {
     await fillApplication(page);
     await sendApplication(page);
     expect(new URL(page.url()).search).toBe('?sent=1');
+  });
+
+  test('a forgotten field is caught without losing what was typed', async ({ page }) => {
+    await fillApplication(page);
+    await page.getByLabel(/I agree/).uncheck();
+    await page.getByRole('button', { name: 'Send application' }).click();
+    await expect(page).toHaveURL('/careers');
+    await expect(page.getByLabel('Full name')).toHaveValue('Sam Lee');
   });
 });

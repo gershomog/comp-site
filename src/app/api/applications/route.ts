@@ -9,6 +9,12 @@ import { applicationSchema, fieldErrors, GENERAL_APPLICATION, textFields, type F
 // A little more than the 5 MB resume limit, to leave room for the other fields.
 const MAX_BODY_BYTES = 6 * 1024 * 1024;
 
+/** Makes the name end with the real file type, so a disguised file cannot run as a program when staff open it. */
+function safeName(name: string, ext: string): string {
+  const short = name.slice(-200);
+  return short.toLowerCase().endsWith(`.${ext}`) ? short : `${short}.${ext}`;
+}
+
 async function handle(request: Request): Promise<FormResult> {
   if (Number(request.headers.get('content-length')) > MAX_BODY_BYTES)
     return { ok: false, status: 413, errors: { resume: 'Use a file up to 5 MB' } };
@@ -46,7 +52,7 @@ async function handle(request: Request): Promise<FormResult> {
         phone,
         link,
         message,
-        resumeName: (upload as File).name.slice(-200),
+        resumeName: safeName((upload as File).name, resume.ext),
       },
       resume.bytes,
       resume.ext,

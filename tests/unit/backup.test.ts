@@ -32,3 +32,7 @@ test('works before any resume was uploaded', async () => {
   getDb();
   expect(existsSync(join(await backupTo(target), 'site.db'))).toBe(true);
 });
+
+test('refuses to back up a folder that has no website data', async () => {
+  await expect(backupTo(target)).rejects.toThrow('No website data found');
+});

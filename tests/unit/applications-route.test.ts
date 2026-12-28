@@ -91,3 +91,12 @@ test('deleting a position keeps the application; deleting the application delete
   expect(listApplications()).toHaveLength(0);
   expect(uploadedFiles()).toHaveLength(0);
 });
+
+test.each([
+  ['CV.hta', 'CV.hta.pdf'],
+  ['resume', 'resume.pdf'],
+  ['CV.PDF', 'CV.PDF'],
+])('a PDF sent as %s downloads as %s', async (sent, saved) => {
+  await apply({ ...valid, resume: fixture('resume.pdf', sent) });
+  expect(listApplications()[0].resumeName).toBe(saved);
+});

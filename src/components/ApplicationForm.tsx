@@ -6,6 +6,7 @@ import { MAX_RESUME_BYTES } from '@/lib/form-options';
 import { Button } from './Button';
 import { FieldError, FormAlert, FormField, FormSuccess, TrapField } from './FormField';
 import { useFormSubmit } from './useFormSubmit';
+import { useHydrated } from './useHydrated';
 
 type Props = { positions: { id: number; title: string }[]; sentBefore: boolean; failedBefore: boolean };
 
@@ -28,11 +29,13 @@ export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) 
     return () => document.removeEventListener('click', choose);
   }, [formRef]);
 
+  const hydrated = useHydrated();
+
   if (sent || sentBefore)
     return <FormSuccess title="Thank you for applying" text="We have received your application and will contact you by email." />;
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} action="/api/applications" method="post" encType="multipart/form-data" noValidate className="relative max-w-2xl space-y-6">
+    <form ref={formRef} onSubmit={onSubmit} action="/api/applications" method="post" encType="multipart/form-data" noValidate={hydrated} className="relative max-w-2xl space-y-6">
       <FormAlert message={errors.form ?? (failedBefore ? 'We could not send this. Check the form and try again.' : undefined)} />
       <FormField label="Position" name="position" as="select" error={errors.position}>
         <option value="general">General application</option>
@@ -54,7 +57,7 @@ export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) 
             id="consent"
             name="consent"
             type="checkbox"
-            aria-required
+            required
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? 'consent-error' : undefined}
             className="mt-1 size-5 shrink-0 accent-accent"
