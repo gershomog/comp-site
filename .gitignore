@@ -8,3 +8,5 @@ playwright-report/
 *.tsbuildinfo
 next-env.d.ts
 .superpowers/
+# Written by "next dev" on every start
+AGENTS.md
