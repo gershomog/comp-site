@@ -2,21 +2,20 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
-import { site } from '@/config/site';
-import { MAX_RESUME_BYTES } from '@/lib/form-options';
+import { APPLICATION_THANKS, MAX_RESUME_BYTES } from '@/lib/form-options';
 import { Button } from './Button';
 import { FieldError, FormAlert, FormField, FormSuccess, TrapField } from './FormField';
 import { useFormSubmit } from './useFormSubmit';
 import { useHydrated } from './useHydrated';
 
-type Props = { positions: { slug: string; title: string }[]; sentBefore: boolean; failedBefore: boolean };
+type Props = { positions: { slug: string; title: string }[] };
 
 function checkSize(form: HTMLFormElement): Record<string, string> {
   const file = (form.elements.namedItem('resume') as HTMLInputElement).files?.[0];
   return file && file.size > MAX_RESUME_BYTES ? { resume: 'Use a file up to 4 MB' } : {};
 }
 
-export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) {
+export function ApplicationForm({ positions }: Props) {
   const { formRef, onSubmit, errors, pending, sent } = useFormSubmit('/api/applications', checkSize);
 
   // "Apply for this position" links jump here and choose their position.
@@ -32,12 +31,11 @@ export function ApplicationForm({ positions, sentBefore, failedBefore }: Props) 
 
   const hydrated = useHydrated();
 
-  if (sent || sentBefore)
-    return <FormSuccess title="Thank you for applying" text="We have received your application and will contact you by email." />;
+  if (sent) return <FormSuccess {...APPLICATION_THANKS} />;
 
   return (
     <form ref={formRef} onSubmit={onSubmit} action="/api/applications" method="post" encType="multipart/form-data" noValidate={hydrated} className="relative max-w-2xl space-y-6">
-      <FormAlert message={errors.form ?? (failedBefore ? `We could not send this. Check the form and try again, or email us at ${site.contact.email}.` : undefined)} />
+      <FormAlert message={errors.form} />
       <FormField label="Position" name="position" as="select" error={errors.position}>
         <option value="general">General application</option>
         {positions.map((p) => (

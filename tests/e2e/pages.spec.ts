@@ -50,6 +50,11 @@ for (const [path, h1] of [
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
   });
 
+for (const path of ['/', '/services', '/services/insurance', '/careers', '/about', '/contact', '/privacy'])
+  test(`${path} is built ahead of time, so it opens at once`, async ({ request }) => {
+    expect((await request.get(path)).headers()['cache-control']).toContain('s-maxage');
+  });
+
 for (const path of ['/nope', '/services/nope', '/some/deep/address'])
   test(`${path} shows a helpful 404 with the menu and footer`, async ({ page }) => {
     expect((await page.goto(path))!.status()).toBe(404);

@@ -19,7 +19,7 @@ async function checkPage(page: Page, path: string) {
   expect(problems).toEqual([]);
 }
 
-for (const path of ['/', '/services', '/services/financial-services', '/services/insurance', '/careers#job-ai-engineer', '/about', '/contact', '/contact?sent=1', '/privacy'])
+for (const path of ['/', '/services', '/services/financial-services', '/services/insurance', '/careers#job-ai-engineer', '/about', '/contact', '/contact/sent', '/contact/error', '/careers/sent', '/careers/error', '/privacy'])
   test(`${path} is accessible and fits every screen`, ({ page }) => checkPage(page, path));
 
 test('the 404 page is accessible and fits every screen', async ({ page }) => {

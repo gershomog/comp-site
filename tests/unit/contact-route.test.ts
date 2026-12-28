@@ -78,9 +78,9 @@ test('trap field looks successful but sends nothing', async () => {
 test('works without JavaScript and keeps data out of the address', async () => {
   const sent = await post(valid, { accept: 'text/html' });
   expect(sent.status).toBe(303);
-  expect(sent.headers.get('location')).toBe('/contact?sent=1');
+  expect(sent.headers.get('location')).toBe('/contact/sent');
   const failed = await post({ ...valid, email: 'nope' }, { accept: 'text/html' });
-  expect(failed.headers.get('location')).toBe('/contact?error=1');
+  expect(failed.headers.get('location')).toBe('/contact/error');
 });
 
 test('a request that is not a form gets a clear refusal', async () => {

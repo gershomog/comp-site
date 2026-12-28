@@ -8,10 +8,7 @@ import { home } from '@/content/home';
 
 export const metadata: Metadata = { title: 'Contact', description: home.contactText };
 
-type Props = { searchParams: Promise<{ sent?: string; error?: string }> };
-
-export default async function ContactPage({ searchParams }: Props) {
-  const { sent, error } = await searchParams;
+export default function ContactPage() {
   const { email, phone, address } = site.contact;
   return (
     <>
@@ -52,7 +49,7 @@ export default async function ContactPage({ searchParams }: Props) {
           </p>
         </div>
         <div>
-          <ContactForm sentBefore={sent === '1'} failedBefore={error === '1'} />
+          <ContactForm />
           <p className="mt-6 text-sm">
             We use your details only to answer your message. See our{' '}
             <Link href="/privacy" className="text-accent underline underline-offset-4">

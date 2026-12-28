@@ -62,5 +62,5 @@ async function handle(request: Request): Promise<FormResult> {
 }
 
 export async function POST(request: Request): Promise<Response> {
-  return formResponse(request, await handle(request), '/careers', '#apply');
+  return formResponse(request, await handle(request), '/careers');
 }

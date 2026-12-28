@@ -88,7 +88,7 @@ test('a request that is far too large is refused before it is read', async () =>
 });
 
 test('works without JavaScript', async () => {
-  expect((await apply(valid, { accept: 'text/html' })).headers.get('location')).toBe('/careers?sent=1#apply');
+  expect((await apply(valid, { accept: 'text/html' })).headers.get('location')).toBe('/careers/sent');
 });
 
 test.each([

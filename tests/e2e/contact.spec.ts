@@ -21,7 +21,17 @@ test.describe('without JavaScript', () => {
     await page.getByLabel('Work email').fill('sam@example.com');
     await page.getByLabel('Message').fill('Hello');
     await page.getByRole('button', { name: 'Send message' }).click();
-    await expect(page.getByRole('status')).toContainText('Thank you');
-    expect(new URL(page.url()).search).toBe('?sent=1');
+    await expect(page).toHaveURL('/contact/sent');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Thank you for your message');
+  });
+
+  test('a form that could not be sent says so', async ({ page }) => {
+    await page.goto('/contact');
+    await page.getByLabel('Name').fill('Sam Lee');
+    await page.getByLabel('Work email').fill('sam@localhost');
+    await page.getByLabel('Message').fill('Hello');
+    await page.getByRole('button', { name: 'Send message' }).click();
+    await expect(page).toHaveURL('/contact/error');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('We could not send this');
   });
 });

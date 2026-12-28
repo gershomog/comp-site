@@ -11,10 +11,7 @@ import { positions } from '@/content/positions';
 
 export const metadata: Metadata = { title: careers.title, description: careers.intro };
 
-type Props = { searchParams: Promise<{ sent?: string; error?: string }> };
-
-export default async function CareersPage({ searchParams }: Props) {
-  const { sent, error } = await searchParams;
+export default function CareersPage() {
   return (
     <>
       <PhotoHero
@@ -42,11 +39,7 @@ export default async function CareersPage({ searchParams }: Props) {
         <PositionList positions={positions} />
       </Section>
       <Section heading="Apply" intro="Choose a position, or send a general application if none of them fits." id="apply" tinted>
-        <ApplicationForm
-          positions={positions.map(({ slug, title }) => ({ slug, title }))}
-          sentBefore={sent === '1'}
-          failedBefore={error === '1'}
-        />
+        <ApplicationForm positions={positions.map(({ slug, title }) => ({ slug, title }))} />
       </Section>
     </>
   );

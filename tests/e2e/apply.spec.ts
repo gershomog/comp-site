@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { fillApplication, sendApplication } from './helpers';
+import { fillApplication } from './helpers';
 
 test('double-clicking sends one application', async ({ page }) => {
   let posts = 0;
@@ -38,8 +38,9 @@ test.describe('without JavaScript', () => {
 
   test('an application still sends', async ({ page }) => {
     await fillApplication(page);
-    await sendApplication(page);
-    expect(new URL(page.url()).search).toBe('?sent=1');
+    await page.getByRole('button', { name: 'Send application' }).click();
+    await expect(page).toHaveURL('/careers/sent');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Thank you for applying');
   });
 
   test('a forgotten field is caught without losing what was typed', async ({ page }) => {
