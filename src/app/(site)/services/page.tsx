@@ -17,14 +17,14 @@ export default function ServicesPage() {
       <Section heading="What we do">
         <ServiceGrid />
       </Section>
-      <Section heading="Industries we serve" tinted>
+      <Section id="industries" heading="Industries we serve" tinted>
         <div className="grid gap-8 md:grid-cols-2">
           {services.map((service) => (
             <IndustryCard key={service.slug} service={service} />
           ))}
         </div>
       </Section>
-      <Section heading="How we work">
+      <Section id="how-we-work" heading="How we work">
         <Steps steps={home.steps} />
       </Section>
       <ContactBand />

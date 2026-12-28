@@ -39,7 +39,7 @@ export default function HomePage() {
         <Steps steps={home.steps} />
       </Section>
 
-      <Section heading="Security and responsible AI" intro={home.trust.intro} tinted>
+      <Section id="security" heading="Security and responsible AI" intro={home.trust.intro} tinted>
         <TextGrid items={home.trust.items} />
       </Section>
 
@@ -49,7 +49,7 @@ export default function HomePage() {
         <PhotoGrid images={['teamAtScreen', 'developers', 'planningSession']} />
       </Section>
 
-      <Section eyebrow="Partner perspectives" heading="In our partners’ words" aside={home.testimonialsAside} tinted>
+      <Section id="partners" eyebrow="Partner perspectives" heading="In our partners’ words" aside={home.testimonialsAside} tinted>
         <Testimonials audience="partner" />
       </Section>
 

@@ -15,5 +15,6 @@ They are stand-ins. The people shown do not work for the company, so replace the
 | /images/team-around-laptop.jpg | https://unsplash.com/photos/yd_RKGH_RH4 | Vitaly Gariev | Unsplash |
 | /images/planning-session.jpg | https://unsplash.com/photos/wD1LRb9OeEo | Austin Distel | Unsplash |
 | /images/office.jpg | https://unsplash.com/photos/B74lBYC3PXI | Caroline Badran | Unsplash (cropped) |
+| /images/menu/services.svg, /images/menu/company.svg, /images/menu/careers.svg | Drawn for this website | None | No outside license needed |
 | /video/logo-video-web.mp4 | Supplied by the company as logo-video.mp4 | To be confirmed | To be confirmed before launch (web copy: smaller, AAC sound) |
 | /video/company-poster.jpg | Still from the video above | To be confirmed | To be confirmed before launch |

@@ -22,6 +22,7 @@ Text files are in `src`. After changing one, the site updates by itself while `n
 | What | Where |
 |---|---|
 | Company name, logo, color, contact details, social links | `src/config/site.ts` |
+| Menus at the top of the page | `src/content/menu.ts` |
 | Home page text | `src/content/home.ts` |
 | Services | `src/content/services.ts` |
 | About, Careers and Privacy text | `src/content/about.ts`, `careers.ts`, `privacy.ts` |

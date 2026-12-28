@@ -33,7 +33,7 @@ export function PhotoHero({ title, intro, image, size = 'banner', eyebrow, trail
   const centered = size === 'banner';
   return (
     <section
-      className={`relative isolate flex items-center bg-hero text-white md:-mt-[calc(4.5rem+1px)] md:pt-18 ${style.section}`}
+      className={`relative isolate flex items-center bg-hero text-white lg:-mt-[calc(4.5rem+1px)] lg:pt-18 ${style.section}`}
     >
       <Image src={images[image].src} alt="" fill preload sizes="100vw" className={`-z-10 object-cover ${style.image}`} />
       {/* These darken the picture so white text is always readable. */}

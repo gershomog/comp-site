@@ -48,7 +48,7 @@ for (const [path, title, trail] of banners)
 
 test('the current page is marked in white on the picture', async ({ page }) => {
   await page.goto('/about');
-  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' })).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Company', exact: true })).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
 test('on a phone the front screen fits and the menu stays white', async ({ page }) => {

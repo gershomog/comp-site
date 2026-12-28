@@ -29,7 +29,7 @@ export default function CareersPage() {
           Apply now
         </Button>
       </PhotoHero>
-      <Section heading="Why work here">
+      <Section id="why-work-here" heading="Why work here">
         <TextGrid items={careers.reasons} columns={3} />
         <div className="mt-12">
           <PhotoGrid images={['planningSession', 'developers', 'teamAroundLaptop']} />
